@@ -1,0 +1,41 @@
+    <!DOCTYPE html>
+    <html lang="ar" dir="rtl">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>العملاء والإجمالي — سوبر ماركت</title>
+    <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+    <div class="wrap">
+        <header class="masthead">
+        <div class="brand">
+            <span class="mark">POS</span>
+            <div>
+            <h1>العملاء والإجمالي</h1>
+            <div class="sub">اضغط على اسم العميل لعرض كل مشترياته بالتفصيل</div>
+            </div>
+        </div>
+        <nav class="tabs">
+            <a href="index.html">تسجيل</a>
+            <a href="clients.html" class="active">العملاء والإجمالي</a>
+            <button type="button" class="logout" id="logout-button">تسجيل خروج</button>
+        </nav>
+        </header>
+
+        <div class="search-box">
+        <input type="text" id="search-input" placeholder="ابحث عن اسم عميل..." />
+        </div>
+
+        <section id="clients-container">
+        <div class="client-list" id="clients-list">
+            <div class="empty-row" style="text-align:center; padding: 24px; color:#948a70;">
+            جاري تحميل بيانات العملاء...
+            </div>
+        </div>
+        </section>
+    </div>
+
+    <script type="module" src="clients.js"></script>
+    </body>
+    </html>

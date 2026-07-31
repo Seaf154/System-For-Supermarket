@@ -1,0 +1,664 @@
+    /* style.css
+    Shared design system for the supermarket accounting project.
+    Visual concept: a paper accounting ledger / cash-register receipt.
+    Palette:
+        --paper       #FAF6EC  (ledger page background)
+        --ink         #2A2620  (main text, "ink" on paper)
+        --register    #16442E  (deep register green — headers, primary actions)
+        --register-lt #1F5C3E  (lighter green for hover states)
+        --amber       #C99A3E  (totals / highlight)
+        --line        #DCD3BE  (ledger rule lines)
+        --alert       #A23B2E  (delete / danger)
+        --card        #FFFFFF  (receipt-white cards on top of the ledger page)
+    */
+
+    @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap");
+
+    :root {
+    --paper: #faf6ec;
+    --ink: #2a2620;
+    --register: #16442e;
+    --register-lt: #1f5c3e;
+    --amber: #c99a3e;
+    --line: #dcd3be;
+    --alert: #a23b2e;
+    --card: #ffffff;
+    }
+
+    * {
+    box-sizing: border-box;
+    }
+
+    html,
+    body {
+    margin: 0;
+    padding: 0;
+    }
+
+    body {
+    background: var(--paper);
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 43px,
+        var(--line) 44px
+    );
+    color: var(--ink);
+    font-family: "Cairo", sans-serif;
+    direction: rtl;
+    min-height: 100vh;
+    line-height: 1.6;
+    }
+
+    .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+    }
+
+    /* ---------- Masthead ---------- */
+
+    .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 3px solid var(--register);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    }
+
+    .masthead .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    }
+
+    .masthead .brand .mark {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--amber);
+    background: var(--register);
+    padding: 4px 8px;
+    border-radius: 4px;
+    }
+
+    .masthead h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 0;
+    color: var(--register);
+    }
+
+    .masthead .sub {
+    font-size: 13px;
+    color: #6c6350;
+    margin-top: 2px;
+    }
+
+    nav.tabs {
+    display: flex;
+    gap: 8px;
+    }
+
+    nav.tabs a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--register);
+    border: 1.5px solid var(--register);
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: 0.15s ease;
+    }
+
+    nav.tabs a:hover {
+    background: var(--register);
+    color: var(--card);
+    }
+
+    nav.tabs a.active {
+    background: var(--register);
+    color: var(--card);
+    }
+
+    /* ---------- Cards ---------- */
+
+    .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 1px 0 rgba(42, 38, 32, 0.04);
+    margin-bottom: 24px;
+    }
+
+    .card h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 18px;
+    color: var(--register);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    }
+
+    .card h2::before {
+    content: "";
+    width: 4px;
+    height: 16px;
+    background: var(--amber);
+    display: inline-block;
+    border-radius: 2px;
+    }
+
+    /* ---------- Form ---------- */
+
+    .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    }
+
+    .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    }
+
+    .field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6c6350;
+    }
+
+    .field input {
+    font-family: "Cairo", sans-serif;
+    font-size: 15px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 7px;
+    background: var(--paper);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s ease;
+    }
+
+    .field input:focus {
+    border-color: var(--register);
+    }
+
+    .field input[readonly] {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 600;
+    color: var(--register);
+    background: #f1ede0;
+    }
+
+    .form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+    }
+
+    button.primary {
+    font-family: "Cairo", sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    background: var(--register);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    }
+
+    button.primary:hover {
+    background: var(--register-lt);
+    }
+
+    button.danger {
+    font-family: "Cairo", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+    color: var(--alert);
+    border: 1.5px solid var(--alert);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.15s ease;
+    }
+
+    button.danger:hover {
+    background: var(--alert);
+    color: #fff;
+    }
+
+    .hint {
+    font-size: 12px;
+    color: #948a70;
+    margin-top: 4px;
+    }
+
+    /* ---------- Table (ledger rows) ---------- */
+
+    table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    }
+
+    table.ledger thead th {
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    color: #6c6350;
+    border-bottom: 2px solid var(--register);
+    padding: 8px 6px;
+    }
+
+    table.ledger tbody td {
+    padding: 12px 6px;
+    border-bottom: 1px dashed var(--line);
+    }
+
+    table.ledger tbody tr:hover {
+    background: #f7f3e8;
+    }
+
+    td.num {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 600;
+    }
+
+    td.total-cell {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 600;
+    color: var(--register);
+    }
+
+    .empty-row td {
+    text-align: center;
+    color: #948a70;
+    padding: 28px 0;
+    border-bottom: none;
+    }
+
+    /* ---------- Client list ---------- */
+
+    .client-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    }
+
+    .client-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 20px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: 0.15s ease;
+    cursor: pointer;
+    gap: 12px;
+    }
+
+    .client-row:hover {
+    border-color: var(--register);
+    transform: translateX(-2px);
+    }
+
+    .client-row .row-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    text-decoration: none;
+    color: var(--ink);
+    }
+
+    .client-row .name {
+    font-weight: 700;
+    font-size: 15px;
+    }
+
+    .client-row .meta {
+    font-size: 12px;
+    color: #948a70;
+    margin-top: 2px;
+    }
+
+    .client-row .amount {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--amber);
+    background: var(--register);
+    padding: 6px 14px;
+    border-radius: 20px;
+    }
+
+    /* ---------- Search box ---------- */
+
+    .search-box input {
+    width: 100%;
+    font-family: "Cairo", sans-serif;
+    font-size: 15px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+    outline: none;
+    margin-bottom: 18px;
+    }
+
+    .search-box input:focus {
+    border-color: var(--register);
+    }
+
+    /* ---------- Grand total receipt strip ---------- */
+
+    .grand-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--register);
+    color: #fff;
+    border-radius: 10px;
+    padding: 20px 26px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    }
+
+    .grand-total::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.06) 1px,
+        transparent 1px
+    );
+    background-size: 10px 10px;
+    pointer-events: none;
+    }
+
+    .grand-total .label {
+    font-size: 14px;
+    opacity: 0.85;
+    }
+
+    .grand-total .value {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--amber);
+    }
+
+    /* ---------- Back link ---------- */
+
+    .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--register);
+    text-decoration: none;
+    margin-bottom: 18px;
+    }
+
+    .back-link:hover {
+    text-decoration: underline;
+    }
+
+    /* ---------- Toast ---------- */
+
+    #toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: 0.25s ease;
+    z-index: 50;
+    }
+
+    #toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    }
+
+    /* ---------- Client mode toggle (existing vs new client) ---------- */
+
+    .client-mode-toggle {
+    display: flex;
+    gap: 20px;
+    padding: 8px 0 2px;
+    }
+
+    .client-mode-toggle label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    }
+
+    .client-mode-toggle input[type="radio"] {
+    accent-color: var(--register);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    }
+
+    /* ---------- Login screen ---------- */
+
+    .login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    }
+
+    .login-card {
+    width: 100%;
+    max-width: 380px;
+    margin-bottom: 0;
+    }
+
+    button.logout {
+    font-family: "Cairo", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+    color: #948a70;
+    border: 1.5px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.15s ease;
+    }
+
+    button.logout:hover {
+    border-color: var(--alert);
+    color: var(--alert);
+    }
+
+    /* ---------- Row action groups (edit / delete buttons together) ---------- */
+
+    .row-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+    }
+
+    button.secondary {
+    font-family: "Cairo", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+    color: var(--register);
+    border: 1.5px solid var(--register);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.15s ease;
+    }
+
+    button.secondary:hover {
+    background: var(--register);
+    color: #fff;
+    }
+
+    button.pay {
+    font-family: "Cairo", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--amber);
+    color: var(--register);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+    }
+
+    button.pay:hover {
+    filter: brightness(1.08);
+    }
+
+    button.pay:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: none;
+    }
+
+    /* ---------- Status badges ---------- */
+
+    .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    }
+
+    .badge.unpaid {
+    background: #f7e2dc;
+    color: var(--alert);
+    }
+
+    .badge.paid {
+    background: #dcecdf;
+    color: var(--register);
+    }
+
+    /* ---------- Modal (used for editing a purchase / recording a payment) ---------- */
+
+    .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(42, 38, 32, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+    }
+
+    .modal-overlay.show {
+    display: flex;
+    }
+
+    .modal-panel {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 26px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-panel h3 {
+    margin: 0 0 18px;
+    font-size: 17px;
+    color: var(--register);
+    }
+
+    .pay-modal-due {
+    font-size: 14px;
+    color: #6c6350;
+    background: #f7f3e8;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    }
+
+    .pay-modal-due strong {
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--register);
+    }
+
+    .modal-panel .form-grid {
+    grid-template-columns: 1fr;
+    }
+
+    .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 640px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .masthead {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    table.ledger {
+        font-size: 12.5px;
+    }
+    }
+
+    /* ---------- Accessibility ---------- */
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+    }

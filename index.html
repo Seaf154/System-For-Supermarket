@@ -1,0 +1,130 @@
+    <!DOCTYPE html>
+    <html lang="ar" dir="rtl">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سجل المشتريات — سوبر ماركت</title>
+    <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+    <div class="wrap">
+        <header class="masthead">
+        <div class="brand">
+            <span class="mark">POS</span>
+            <div>
+            <h1>سجل المشتريات</h1>
+            <div class="sub">صفحة الأدمن — تسجيل مشتريات العملاء</div>
+            </div>
+        </div>
+        <nav class="tabs">
+        <a href="index.html" class="active">تسجيل</a>
+        <a href="clients.html">العملاء والإجمالي</a>
+        <button type="button" class="logout" id="logout-button">تسجيل خروج</button>
+        </nav>
+        </header>
+
+        <section class="card">
+        <h2>إضافة عملية شراء</h2>
+        <form id="purchase-form" class="form-grid">
+            <div class="field" style="grid-column: 1 / -1;">
+            <label>العميل</label>
+            <div class="client-mode-toggle">
+                <label><input type="radio" name="clientMode" value="existing" id="mode-existing" checked /> عميل موجود</label>
+                <label><input type="radio" name="clientMode" value="new" id="mode-new" /> عميل جديد</label>
+            </div>
+            </div>
+
+            <div class="field" id="existing-client-field">
+            <label for="existingClientSelect">اختر العميل</label>
+            <select id="existingClientSelect">
+                <option value="">-- لا يوجد عملاء بعد --</option>
+            </select>
+            </div>
+
+            <div class="field" id="new-client-field" style="display: none;">
+            <label for="newClientName">اسم العميل الجديد</label>
+            <input type="text" id="newClientName" placeholder="مثال: أحمد محمد" />
+            </div>
+
+            <div class="field">
+            <label for="productName">اسم المنتج</label>
+            <input type="text" id="productName" placeholder="مثال: أرز" required />
+            </div>
+
+            <div class="field">
+            <label for="quantity">الكمية</label>
+            <input type="number" id="quantity" min="0.01" step="0.01" placeholder="0" required />
+            </div>
+
+            <div class="field">
+            <label for="price">سعر الوحدة (جنيه)</label>
+            <input type="number" id="price" min="0" step="0.01" placeholder="0.00" required />
+            </div>
+
+            <div class="field">
+            <label for="total">الإجمالي</label>
+            <input type="text" id="total" readonly placeholder="0.00" />
+            </div>
+
+            <div class="form-actions">
+            <button type="submit" class="primary">إضافة إلى السجل</button>
+            </div>
+        </form>
+        <div class="hint">الإجمالي بيتحسب أوتوماتيك (الكمية × السعر) وقت ما تكتب البيانات.</div>
+        </section>
+
+        <section class="card">
+        <h2>آخر العمليات المسجلة</h2>
+        <table class="ledger">
+            <thead>
+            <tr>
+                <th>العميل</th>
+                <th>المنتج</th>
+                <th>الكمية</th>
+                <th>السعر</th>
+                <th>الإجمالي</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody id="entries-body">
+            <tr class="empty-row">
+                <td colspan="6">جاري تحميل البيانات...</td>
+            </tr>
+            </tbody>
+        </table>
+        </section>
+    </div>
+
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-panel">
+        <h3>تعديل العملية</h3>
+        <form id="edit-form" class="form-grid">
+            <div class="field">
+            <label for="edit-productName">اسم المنتج</label>
+            <input type="text" id="edit-productName" required />
+            </div>
+            <div class="field">
+            <label for="edit-quantity">الكمية</label>
+            <input type="number" id="edit-quantity" min="0.01" step="0.01" required />
+            </div>
+            <div class="field">
+            <label for="edit-price">سعر الوحدة (جنيه)</label>
+            <input type="number" id="edit-price" min="0" step="0.01" required />
+            </div>
+            <div class="field">
+            <label for="edit-total">الإجمالي</label>
+            <input type="text" id="edit-total" readonly />
+            </div>
+            <div class="modal-actions">
+            <button type="button" class="secondary" id="edit-cancel">إلغاء</button>
+            <button type="submit" class="primary">حفظ التعديل</button>
+            </div>
+        </form>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script type="module" src="admin.js"></script>
+    </body>
+    </html>

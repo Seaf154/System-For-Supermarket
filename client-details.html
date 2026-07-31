@@ -1,0 +1,151 @@
+    <!DOCTYPE html>
+    <html lang="ar" dir="rtl">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تفاصيل العميل — سوبر ماركت</title>
+    <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+    <div class="wrap">
+        <header class="masthead">
+        <div class="brand">
+            <span class="mark">POS</span>
+            <div>
+            <h1 id="client-title">تفاصيل العميل</h1>
+            <div class="sub">كل عمليات الشراء المسجلة لهذا العميل</div>
+            </div>
+        </div>
+        <nav class="tabs">
+            <a href="index.html">تسجيل</a>
+            <a href="clients.html" class="active">العملاء والإجمالي</a>
+        </nav>
+        </header>
+
+        <a href="clients.html" class="back-link">→ الرجوع لقائمة العملاء</a>
+
+        <div class="grand-total">
+        <div>
+            <span class="label">المستحق حاليًا</span><br />
+            <span class="value" id="grand-total-value">0.00 ج.م</span>
+        </div>
+        <button class="pay" id="pay-button">تحصيل الحساب</button>
+        </div>
+
+        <section class="card">
+        <h2>إضافة منتج للعميل ده</h2>
+        <form id="quick-add-form" class="form-grid">
+            <div class="field">
+            <label for="qa-productName">اسم المنتج</label>
+            <input type="text" id="qa-productName" placeholder="مثال: زيت" required />
+            </div>
+            <div class="field">
+            <label for="qa-quantity">الكمية</label>
+            <input type="number" id="qa-quantity" min="0.01" step="0.01" placeholder="0" required />
+            </div>
+            <div class="field">
+            <label for="qa-price">سعر الوحدة (جنيه)</label>
+            <input type="number" id="qa-price" min="0" step="0.01" placeholder="0.00" required />
+            </div>
+            <div class="field">
+            <label for="qa-total">الإجمالي</label>
+            <input type="text" id="qa-total" readonly placeholder="0.00" />
+            </div>
+            <div class="form-actions">
+            <button type="submit" class="primary">إضافة</button>
+            </div>
+        </form>
+        </section>
+
+        <section class="card">
+        <h2>تفاصيل المشتريات</h2>
+        <table class="ledger">
+            <thead>
+            <tr>
+                <th>المنتج</th>
+                <th>الكمية</th>
+                <th>السعر</th>
+                <th>الإجمالي</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody id="details-body">
+            <tr class="empty-row">
+                <td colspan="5">جاري تحميل البيانات...</td>
+            </tr>
+            </tbody>
+        </table>
+        </section>
+
+        <section class="card">
+        <h2>سجل الدفعات</h2>
+        <table class="ledger">
+            <thead>
+            <tr>
+                <th>المبلغ</th>
+                <th>التاريخ</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody id="payments-body">
+            <tr class="empty-row">
+                <td colspan="3">لا توجد دفعات مسجلة بعد</td>
+            </tr>
+            </tbody>
+        </table>
+        </section>
+    </div>
+
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-panel">
+        <h3>تعديل العملية</h3>
+        <form id="edit-form" class="form-grid">
+            <div class="field">
+            <label for="edit-productName">اسم المنتج</label>
+            <input type="text" id="edit-productName" required />
+            </div>
+            <div class="field">
+            <label for="edit-quantity">الكمية</label>
+            <input type="number" id="edit-quantity" min="0.01" step="0.01" required />
+            </div>
+            <div class="field">
+            <label for="edit-price">سعر الوحدة (جنيه)</label>
+            <input type="number" id="edit-price" min="0" step="0.01" required />
+            </div>
+            <div class="field">
+            <label for="edit-total">الإجمالي</label>
+            <input type="text" id="edit-total" readonly />
+            </div>
+            <div class="modal-actions">
+            <button type="button" class="secondary" id="edit-cancel">إلغاء</button>
+            <button type="submit" class="primary">حفظ التعديل</button>
+            </div>
+        </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="pay-modal">
+        <div class="modal-panel">
+        <h3>تحصيل دفعة</h3>
+        <div class="pay-modal-due">
+            المستحق حاليًا: <strong id="pay-modal-due-value">0.00 ج.م</strong>
+        </div>
+        <form id="pay-form" class="form-grid">
+            <div class="field">
+            <label for="pay-amount">المبلغ المدفوع (جنيه)</label>
+            <input type="number" id="pay-amount" min="0.01" step="0.01" placeholder="0.00" required />
+            </div>
+            <button type="button" class="secondary" id="pay-all-button">دفع الكل</button>
+            <div class="modal-actions">
+            <button type="button" class="secondary" id="pay-cancel">إلغاء</button>
+            <button type="submit" class="primary">تسجيل الدفعة</button>
+            </div>
+        </form>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script type="module" src="client-details.js"></script>
+    </body>
+    </html>
